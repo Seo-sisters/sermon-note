@@ -6,180 +6,285 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="설교 노트">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#151C26" media="(prefers-color-scheme: dark)">
 <title>설교 노트</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f3a6e'/%3E%3Cpath d='M32 14v36M22 26h20' stroke='white' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
-<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231f3a6e'/%3E%3Cpath d='M32 14v36M22 26h20' stroke='white' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="assets/app/icon-app-192.png">
+<link rel="apple-touch-icon" href="assets/app/apple-touch-icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1218);--ink:light-dark(#141821,#e8ebf1);--sub:light-dark(#5b6474,#9aa3b2);--line:light-dark(#e6e8ec,#262b35);--soft:light-dark(#f4f6f9,#171b23);--ac:light-dark(#1f3a6e,#8fb0ec);--acb:#1f3a6e}
+:root{color-scheme:light dark;
+  --bg:light-dark(#FFFFFF,#151C26);--ink:light-dark(#202832,#EDF1F5);--sub:light-dark(#6C7783,#A8B4C2);
+  --line:light-dark(#DCE3EA,#344153);--soft:light-dark(#F2F5F8,#202C3A);--ac:light-dark(#263C59,#BFD2E9);
+  --on:light-dark(#FFFFFF,#151C26);--quiet:light-dark(#71839B,#A8B4C2);--danger:light-dark(#C0392B,#F0988D);
+  --serif:"Gowun Batang","Noto Serif KR","Noto Serif CJK KR",serif;--sans:"Noto Sans KR","Noto Sans CJK KR",system-ui,sans-serif;--r:6px}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
-.serif{font-family:"Gowun Batang",serif}
-button{font:inherit;color:inherit;cursor:pointer}
-.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 var(--sans);overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px}
 [hidden]{display:none!important}
+.ic{width:24px;height:24px;object-fit:contain;flex:none;vertical-align:middle}
+.dk{display:none}
+@media (prefers-color-scheme:dark){.lt{display:none}.dk{display:inline-block}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
+/* 헤더 */
 header{border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
-header .wrap{display:flex;align-items:center;gap:6px;min-height:56px}
-header h1{margin:0;font-size:19px;font-weight:800;flex:1}
-.ib{border:0;background:none;padding:8px 10px;min-height:44px;font-size:15px;color:var(--ac);font-weight:600}
-.pri{background:var(--acb);color:#fff;border:0;border-radius:999px;padding:10px 18px;min-height:44px;font-weight:600}
-.pri:disabled{opacity:.5}
-.ghost{border:1px solid var(--line);background:none;border-radius:999px;padding:10px 16px;min-height:44px;font-size:14px}
+header .wrap{display:flex;align-items:center;gap:4px;height:56px}
+.brand{display:flex;align-items:center;gap:8px;flex:1;font-weight:700;font-size:18px}
+.brand .ic{width:26px;height:26px}
+.hb{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-width:44px;min-height:44px;border:0;background:none;padding:0 6px;font-weight:700;font-size:17px}
+#back{margin-inline-start:-10px}
+#hd{flex:1;font-size:17px;font-weight:700;margin:0}
 
-#list .hero{padding:34px 0 20px}
-#list h2{font-size:clamp(30px,7vw,44px);line-height:1.1;margin:0 0 10px}
-#list .hero p{color:var(--sub);margin:0}
-.card{display:block;width:100%;text-align:start;background:none;border:0;border-top:1px solid var(--line);padding:18px 2px}
-.card:last-child{border-bottom:1px solid var(--line)}
-.card .m{font-size:13px;color:var(--sub)}
-.card .t{font-size:20px;font-weight:700;margin:4px 0 2px;line-height:1.35}
-.card .r{color:var(--ac);font-size:14px;font-weight:600}
-.empty{padding:24px 18px;background:var(--soft);border-radius:14px;color:var(--sub)}
-.empty b{color:var(--ink)}
-
-.vh{padding:26px 0 14px}
-.vh .r{color:var(--ac);font-weight:700;font-size:15px}
-.vh h2{font-size:clamp(28px,6.5vw,40px);line-height:1.15;margin:6px 0 10px}
-.vh .m{color:var(--sub);font-size:14px;display:flex;flex-wrap:wrap;gap:4px 14px}
-.tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);position:sticky;top:56px;background:var(--bg);z-index:4}
-.tabs button{flex:1;border:0;background:none;padding:12px 4px;min-height:44px;font-weight:600;color:var(--sub);border-bottom:3px solid transparent}
-.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--ac)}
-.pages{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
-.pages::-webkit-scrollbar{display:none}
-.pg{flex:0 0 100%;scroll-snap-align:start;padding:22px 2px 60px}
-.verse{font-size:19px;line-height:1.95;margin:0 0 6px}
-.verse sup{color:var(--ac);font-family:"Noto Sans KR";font-size:12px;font-weight:600;margin-inline-end:4px}
-.vref{font-weight:700;color:var(--ac);margin:22px 0 8px;font-size:15px}
-.vref:first-child{margin-top:0}
-.lead{font-size:18px;font-weight:600;line-height:1.6;padding:16px 18px;background:var(--soft);border-radius:12px;margin:0 0 20px}
-.pt{margin:0 0 26px}
-.pt h3{font-size:18px;margin:0 0 6px;display:flex;gap:10px}
-.pt h3 span{color:var(--ac)}
-.pt p{margin:0 0 8px}
-.pt figure{margin:12px 0 0;border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center;color:var(--ink)}
-.pt figure svg{max-width:100%;height:auto}
-.pt figcaption{font-size:13px;color:var(--sub)}
-.apply{border-inline-start:4px solid var(--ac);padding:4px 0 4px 14px;margin:8px 0 24px}
-.apply b{display:block;font-size:14px;color:var(--ac)}
-.acts{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
-.orig{white-space:pre-wrap;font-size:15px;line-height:1.85;color:var(--sub);margin-top:14px}
-.small{font-size:13px;color:var(--sub)}
-.danger{color:#c0392b;border-color:#e8c5c0}
-
-form{padding:24px 0 60px;display:grid;gap:14px}
-form h2{margin:0;font-size:26px}
-label{display:grid;gap:4px;font-size:14px;font-weight:600}
-input,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
+/* 버튼 · 입력 */
+.btn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:48px;border:1px solid var(--ac);border-radius:var(--r);background:var(--ac);color:var(--on);font-weight:600;padding:10px 16px}
+.btn:disabled{opacity:.48;cursor:not-allowed}
+.btn.sec{background:var(--bg);color:var(--ac)}
+.btn.del{background:var(--bg);color:var(--danger);border-color:var(--danger)}
+.link{display:flex;margin:6px auto 0;align-items:center;gap:2px;min-height:44px;border:0;background:none;color:var(--sub);font-size:14px}
+.link .ic{width:18px;height:18px}
+input,textarea{font:16px/1.5 var(--sans);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:10px 12px;width:100%;min-height:44px}
 textarea{min-height:260px;line-height:1.7;resize:vertical}
-input:focus,textarea:focus,button:focus-visible{outline:2px solid var(--ac);outline-offset:1px}
-.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
-.msg{font-size:14px;padding:12px 14px;border-radius:10px;background:var(--soft)}
-.msg.err{color:#c0392b}
-.spin{display:inline-block;width:14px;height:14px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:r 1s linear infinite;vertical-align:-2px;margin-inline-end:6px}
-@keyframes r{to{transform:rotate(1turn)}}
+input::placeholder,textarea::placeholder{color:var(--quiet)}
+input:focus-visible,textarea:focus-visible,button:focus-visible,.card:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.box{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:var(--r);background:var(--soft);font-size:14px;line-height:1.5}
+.box b{display:block;font-size:15px}
+.box.err{color:var(--danger)}
+.box.err b{color:var(--danger)}
 </style>
 </head>
 <body>
 <header><div class="wrap">
-  <button class="ib" id="back" hidden>← 목록</button>
-  <h1 id="hd">설교 노트</h1>
-  <button class="ib" id="bAdd">＋ 새 설교</button>
-  <button class="ib" id="bSet" aria-label="설정">설정</button>
+  <button class="hb" id="back" hidden aria-label="목록으로"><img class="ic lt" src="assets/ui/light/back.png" alt=""><img class="ic dk" src="assets/ui/dark/back.png" alt=""></button>
+  <div class="brand" id="brand"><img class="ic lt" src="assets/logo/mark-open-light.png" alt=""><img class="ic dk" src="assets/logo/mark-open-dark.png" alt="">설교 노트</div>
+  <h1 id="hd" hidden></h1>
+  <button class="hb" id="bSet" aria-label="설정"><img class="ic lt" src="assets/ui/light/settings.png" alt=""><img class="ic dk" src="assets/ui/dark/settings.png" alt=""></button>
 </div></header>
 
+<style>
+#list{padding-bottom:60px}
+.hero{padding:26px 0 18px}
+.hero h2{font:700 clamp(28px,7.4vw,30px)/1.45 var(--serif);margin:0}
+.hero p{margin:0 0 16px;color:var(--sub);font-size:14px}
+#status{margin:0 0 12px}
+.search{position:relative;margin:12px 0 6px}
+.search .ic{position:absolute;left:12px;top:10px;width:20px;height:20px}
+.search input{padding-left:42px}
+.month{font:700 20px/1.4 var(--serif);margin:22px 0 2px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.card{display:flex;gap:14px;width:100%;text-align:start;background:none;border:0;border-bottom:1px solid var(--line);padding:16px 0;align-items:center}
+.dt{flex:none;width:44px;text-align:center;border-inline-end:1px solid var(--line);padding-inline-end:12px;box-sizing:content-box}
+.dt b{display:block;font:400 30px/1.1 var(--serif);color:var(--quiet)}
+.dt span{font-size:12px;color:var(--sub)}
+.cb{flex:1}
+.cb .t{font:700 18px/1.4 var(--sans)}
+.cb .r{font-size:14px;font-weight:700;color:var(--ac);margin-top:2px}
+.cb .m{font-size:13px;color:var(--sub);line-height:1.45}
+.card>.ic{width:20px;height:20px;opacity:.7}
+.empty{text-align:center;padding:24px 8px}
+.empty img{width:160px;height:160px}
+.empty b{display:block;font-size:17px;margin:6px 0 4px}
+.empty p{color:var(--sub);font-size:14px;margin:0 0 18px}
+.empty .btn{max-width:280px;margin:0 auto}
+</style>
 <section id="list" class="wrap">
-  <div class="hero"><h2 class="serif">들은 말씀을<br>한곳에.</h2><p id="cnt"></p></div>
+  <div class="hero"><h2>나의 말씀 기록</h2><p id="cnt"></p>
+    <button class="btn" id="bAdd"><span aria-hidden="true" style="font-size:20px;line-height:1">＋</span> 새 설교</button>
+    <div class="search" id="srch" hidden><img class="ic lt" src="assets/ui/light/search.png" alt=""><img class="ic dk" src="assets/ui/dark/search.png" alt=""><input id="q" type="search" placeholder="설교 제목, 본문, 설교자 검색" aria-label="설교 검색" autocomplete="off"></div>
+  </div>
+  <div id="status"></div>
   <div id="cards"></div>
 </section>
 
+<style>
+.vh{padding:22px 0 16px}
+.vh .d{font-size:14px;color:var(--sub)}
+.vh h2{font:700 clamp(28px,7.4vw,30px)/1.45 var(--serif);margin:4px 0 8px}
+.vh .r{font-weight:700;color:var(--ac);font-size:15px;line-height:1.4}
+.vh .m{font-size:14px;color:var(--sub);line-height:1.45}
+.tabs{display:flex;border-bottom:1px solid var(--line);position:sticky;top:56px;background:var(--bg);z-index:4;margin:0 -20px;padding:0 20px}
+.tabs button{flex:1;border:0;background:none;height:48px;font-size:15px;color:var(--sub);border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs button[aria-selected=true]{color:var(--ink);font-weight:700;border-color:var(--ac)}
+.pages{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -20px}
+.pages::-webkit-scrollbar{display:none}
+.pg{flex:0 0 100%;scroll-snap-align:start;padding:22px 20px 64px}
+.vref{font-weight:700;font-size:16px;margin:24px 0 10px}
+.vref:first-child{margin-top:0}
+.verse{display:flex;gap:12px;font:19px/1.9 var(--serif);margin:0 0 10px}
+.verse sup{flex:none;width:20px;font:13px/2.6 var(--sans);color:var(--quiet);vertical-align:0}
+.small{font-size:13px;color:var(--sub);margin-top:16px}
+.lead{background:var(--soft);border-radius:var(--r);padding:14px 16px;margin:0 0 8px}
+.lead b{display:block;font-size:14px;color:var(--ac)}
+.lead p{margin:2px 0 0}
+.pt{padding:16px 0;border-bottom:1px solid var(--line)}
+.pt h3{display:flex;gap:10px;align-items:flex-start;font:700 18px/1.5 var(--sans);margin:0 0 6px}
+.no{flex:none;font:600 13px/24px var(--sans);min-width:28px;text-align:center;border-radius:4px;background:var(--ac);color:var(--on);margin-top:2px}
+.pt p{margin:0 0 8px}.pt p:last-child{margin:0}
+.pt figure{margin:12px 0 4px;border:1px solid var(--line);border-radius:var(--r);padding:12px;text-align:center;color:var(--ink)}
+.pt figure svg{max-width:100%;height:auto}
+.pt figcaption{font-size:13px;color:var(--sub);margin-top:4px}
+.apply{border-inline-start:3px solid var(--ac);padding:2px 0 2px 14px;margin:20px 0 24px}
+.apply b{display:block;font-size:15px;color:var(--ac);margin-bottom:2px}
+.apply ul{margin:0;padding-left:18px}
+.orig{white-space:pre-wrap;font-size:15px;line-height:1.85;color:var(--sub);margin-top:10px;padding:14px 16px;border:1px solid var(--line);border-radius:var(--r)}
+.dp{padding:18px 0;border-bottom:1px solid var(--line)}
+.dp:first-child{padding-top:0}
+.dp h3{font:700 18px/1.5 var(--sans);margin:0 0 6px}
+.dp p{margin:0 0 8px}.dp p:last-child{margin:0}
+.delw{margin-top:40px}
+</style>
 <section id="view" class="wrap" hidden>
-  <div class="vh"><div class="r" id="vref"></div><h2 class="serif" id="vt"></h2><div class="m" id="vm"></div></div>
-  <div class="tabs" role="tablist">
-    <button role="tab" data-i="0">① 본문 말씀</button><button role="tab" data-i="1">② 설교 정리</button><button role="tab" data-i="2">③ 깊이 보기</button>
+  <div class="vh"><div class="d" id="vd"></div><h2 id="vt"></h2><div class="r" id="vref"></div><div class="m" id="vm"></div></div>
+  <div class="tabs" role="tablist" aria-label="설교 페이지">
+    <button role="tab" data-i="0" aria-controls="p0">본문 말씀</button><button role="tab" data-i="1" aria-controls="p1">설교 정리</button><button role="tab" data-i="2" aria-controls="p2">깊이 보기</button>
   </div>
-  <div class="pages" id="pages"><div class="pg" id="p0"></div><div class="pg" id="p1"></div><div class="pg" id="p2"></div></div>
+  <div class="pages" id="pages"><div class="pg" id="p0" role="tabpanel"></div><div class="pg" id="p1" role="tabpanel"></div><div class="pg" id="p2" role="tabpanel"></div></div>
 </section>
 
-<form id="add" class="wrap" hidden>
-  <h2 class="serif">새 설교 등록</h2>
-  <div class="row"><label>날짜<input id="fDate" type="date" required></label><label>장소<input id="fPlace" placeholder="예: 지구촌교회"></label></div>
-  <div class="row"><label>설교자<input id="fPreacher" placeholder="예: 김우준 담임목사"></label><label>본문<input id="fRef" placeholder="예: 마태복음 1:20-25"></label></div>
-  <label>설교 제목<input id="fTitle"></label>
-  <label>설교 내용 (들으며 적은 그대로)<textarea id="fRaw" required></textarea></label>
-  <button class="pri" id="fGo">제미나이로 정리해서 저장</button>
-  <div id="fMsg" class="msg" hidden></div>
-</form>
+<style>
+.frm{padding:22px 0 64px;display:grid;gap:16px}
+label{display:grid;gap:6px;font-size:14px;font-weight:700}
+label i{color:var(--danger);font-style:normal}
+.saved{font-size:13px;color:var(--sub);text-align:end;margin-top:-8px;min-height:20px;display:flex;align-items:center;justify-content:flex-end;gap:4px}
+.saved .ic{width:16px;height:16px}
+.busy{text-align:center;padding:48px 8px}
+.busy img{width:150px;height:150px}
+.busy b{display:block;font-size:19px;margin-top:8px}
+.busy p{color:var(--sub);margin:4px 0 0;font-size:15px}
+.frm h2{font:700 22px/1.4 var(--sans);margin:0}
+.frm .desc{color:var(--sub);font-size:14px;margin:-10px 0 0}
+.pw{position:relative}
+.pw input{padding-right:48px}
+.pw button{position:absolute;right:0;top:0;width:44px;height:44px;border:0;background:none;display:flex;align-items:center;justify-content:center}
+.pw .ic{width:20px;height:20px}
+.box img.st{width:40px;height:40px;flex:none}
+</style>
+<section id="add" class="wrap" hidden>
+  <form class="frm" id="addF">
+    <label><span>날짜 <i>*</i></span><input id="fDate" type="date" required></label>
+    <label><span>장소</span><input id="fPlace" placeholder="예: 지구촌교회"></label>
+    <label><span>설교자</span><input id="fPreacher" placeholder="예: 김우준 담임목사"></label>
+    <label><span>본문</span><input id="fRef" placeholder="예: 마태복음 1:20-25"></label>
+    <label><span>제목</span><input id="fTitle" placeholder="비워 두면 AI가 채웁니다"></label>
+    <label><span>설교 내용 <i>*</i></span><textarea id="fRaw" required placeholder="예배 중 작성한 설교 원문을 붙여 넣으세요."></textarea></label>
+    <div class="saved" id="fSaved"></div>
+    <div id="fMsg" hidden></div>
+    <button class="btn" id="fGo" disabled>AI로 정리하고 저장</button>
+  </form>
+  <div class="busy" id="busy" hidden role="status" aria-live="polite">
+    <img id="ld" src="assets/states/light/loading-01.png" alt="">
+    <b>말씀을 정리하고 있습니다</b><p>30초~1분 정도 걸립니다.<br>작성 내용은 그대로 보존됩니다.</p>
+  </div>
+</section>
 
-<form id="set" class="wrap" hidden>
-  <h2 class="serif">설정</h2>
-  <label>Apps Script 웹앱 URL<input id="sUrl" placeholder="https://script.google.com/macros/s/…/exec" inputmode="url" autocomplete="off"></label>
-  <label>앱 비밀번호 (APP_KEY)<input id="sKey" type="password" autocomplete="off"></label>
-  <p class="small">이 기기에만 저장됩니다. 다른 폰이나 PC에서도 한 번씩 입력해 주세요.</p>
-  <button class="pri">저장하고 불러오기</button>
-  <div id="sMsg" class="msg" hidden></div>
-</form>
+<section id="set" class="wrap" hidden>
+  <form class="frm" id="setF">
+    <h2>저장소 연결</h2>
+    <p class="desc">Apps Script 웹앱 URL과 앱 비밀번호를 입력합니다.</p>
+    <label><span>웹앱 URL</span><input id="sUrl" placeholder="https://…/exec" inputmode="url" autocomplete="off"></label>
+    <label><span>비밀번호</span><span class="pw"><input id="sKey" type="password" autocomplete="off"><button type="button" id="eye" aria-label="비밀번호 보기"><img class="ic lt" src="assets/ui/light/eye.png" alt=""><img class="ic dk" src="assets/ui/dark/eye.png" alt=""></button></span></label>
+    <button class="btn" id="sGo">저장하고 불러오기</button>
+    <div id="sMsg" hidden></div>
+    <p class="desc" style="margin:0">비밀번호는 이 기기에만 저장됩니다.</p>
+  </form>
+</section>
 
 <script>
 {
 const $=i=>document.getElementById(i);
 const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const P=s=>E(s).split(/\n{2,}/).map(x=>'<p>'+x.replace(/\n/g,'<br>')+'</p>').join('');
+const IC=(n,c='')=>`<img class="ic lt ${c}" src="assets/ui/light/${n}.png" alt=""><img class="ic dk ${c}" src="assets/ui/dark/${n}.png" alt="">`;
+const ST=(n,c='')=>`<img class="lt ${c}" src="assets/states/light/${n}.png" alt=""><img class="dk ${c}" src="assets/states/dark/${n}.png" alt="">`;
 const LS={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+const dark=()=>matchMedia('(prefers-color-scheme: dark)').matches;
 const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
-const day=d=>{const [y,m,dd]=String(d).split('-').map(Number);if(!y)return d||'';return `${y}. ${m}. ${dd}. (${'일월화수목금토'[new Date(y,m-1,dd).getDay()]})`};
+const ymd=d=>{const [y,m,dd]=String(d).split('-').map(Number);return y?{y,m,d:dd,w:'일월화수목금토'[new Date(y,m-1,dd).getDay()]}:null};
+const day=d=>{const t=ymd(d);return t?`${t.y}. ${t.m}. ${t.d}. (${t.w})`:(d||'')};
 
-let cfg=LS.get('sn_cfg',{}),data=LS.get('sn_cache',[]),cur=null,shareFile=null;
+let cfg=LS.get('sn_cfg',{}),data=LS.get('sn_cache',[]),cur=null,shareFile=null,loadState='',loadErr='';
 
 async function api(body){
-  if(!cfg.url)throw new Error('설정에서 Apps Script URL과 비밀번호를 먼저 입력해 주세요.');
-  const r=await fetch(cfg.url,{method:'POST',body:JSON.stringify({...body,key:cfg.key})});
-  const j=await r.json();if(!j.ok)throw new Error(j.error||'요청 실패');return j;
+  if(!cfg.url)throw new Error('설정에서 웹앱 URL과 비밀번호를 먼저 입력해 주세요.');
+  let r;try{r=await fetch(cfg.url,{method:'POST',body:JSON.stringify({...body,key:cfg.key})})}catch{throw new Error('연결할 수 없습니다. 인터넷 연결을 확인해 주세요.')}
+  let j;try{j=await r.json()}catch{throw new Error('응답을 읽지 못했습니다. 웹앱 URL을 확인해 주세요.')}
+  if(!j.ok)throw new Error(j.error||'요청 실패');return j;
 }
 function setData(arr){data=arr.sort((a,b)=>String(b.date).localeCompare(a.date)||String(b.created||'').localeCompare(a.created||''));LS.set('sn_cache',data)}
 async function refresh(){
-  $('cnt').textContent=data.length?`지금까지 ${data.length}편의 말씀 · 불러오는 중…`:'불러오는 중…';
-  try{setData((await api({action:'list'})).sermons)}catch(e){$('cnt').textContent=e.message;return}
-  route();
+  loadState='loading';if(!$('list').hidden)drawStatus();
+  try{setData((await api({action:'list'})).sermons);loadState=''}catch(e){loadState='error';loadErr=e.message}
+  const hh=location.hash.slice(1);
+  if(hh&&hh!=='new'&&hh!=='settings'&&(!cur||cur.id!==hh||$('view').hidden))route();else if(!$('list').hidden)list();
 }
 
-/* ---- SVG 정리(AI가 만든 그림에서 위험한 요소 제거) ---- */
+/* AI가 만든 SVG에서 위험 요소 제거 */
 function safeSvg(s){
-  try{const d=new DOMParser().parseFromString(s,'image/svg+xml'),v=d.documentElement;if(v.nodeName!=='svg')return'';
+  try{const d=new DOMParser().parseFromString(s,'image/svg+xml'),v=d.documentElement;if(v.nodeName!=='svg'||d.querySelector('parsererror'))return'';
     v.querySelectorAll('script,foreignObject,image,use,a,iframe').forEach(n=>n.remove());
     [v,...v.querySelectorAll('*')].forEach(n=>[...n.attributes].forEach(a=>{if(/^on|href/i.test(a.name)||/javascript:/i.test(a.value))n.removeAttribute(a.name)}));
     return new XMLSerializer().serializeToString(v)}catch{return''}
 }
 
-/* ---- 화면 전환 ---- */
-function only(id){['list','view','add','set'].forEach(k=>$(k).hidden=k!==id);$('back').hidden=id==='list';$('bAdd').hidden=id!=='list';$('bSet').hidden=id!=='list';scrollTo(0,0)}
-function list(){
-  only('list');$('hd').textContent='설교 노트';
-  $('cnt').textContent=data.length?`지금까지 ${data.length}편의 말씀`:'';
-  $('cards').innerHTML=data.length?data.map(s=>`<button class="card" data-id="${E(s.id)}"><div class="m">${E(day(s.date))} · ${E(s.place)} · ${E(s.preacher)}</div><div class="t serif">${E(s.title)}</div><div class="r">${E(s.ref)}</div></button>`).join(''):
-    `<div class="empty"><b>아직 기록된 설교가 없습니다.</b><br>${cfg.url?'오른쪽 위 ＋ 새 설교로 첫 말씀을 등록해 보세요.':'먼저 설정에서 Apps Script URL과 비밀번호를 입력해 주세요.'}</div>`;
+/* 화면 전환 */
+function only(id,title){
+  ['list','view','add','set'].forEach(k=>$(k).hidden=k!==id);
+  const home=id==='list';$('back').hidden=home;$('brand').hidden=!home;$('bSet').hidden=!home;$('hd').hidden=home;$('hd').textContent=title||'';
+  scrollTo(0,0);
 }
+
+/* A. 목록 */
+function drawStatus(){
+  const s=$('status');
+  if(loadState==='loading'&&data.length)s.innerHTML=`<div class="box">${IC('refresh')}<span>최신 기록을 불러오는 중…</span></div>`;
+  else if(loadState==='error'&&data.length)s.innerHTML=`<div class="box err">${IC('alert')}<div><b>연결할 수 없습니다</b>${E(loadErr)} 저장된 목록을 보여 드립니다.<div style="display:flex;gap:8px;margin-top:8px"><button class="btn sec" style="min-height:44px" data-act="retry">다시 시도</button><button class="btn sec" style="min-height:44px" data-act="set">설정</button></div></div></div>`;
+  else s.innerHTML='';
+}
+function list(){
+  only('list');drawStatus();
+  $('cnt').textContent=data.length?`지금까지 ${data.length}편의 말씀`:'';
+  $('srch').hidden=data.length<2;
+  const q=$('q').value.trim().toLowerCase();
+  const rows=q?data.filter(s=>[s.title,s.ref,s.preacher,s.place,s.summary?.lead].join(' ').toLowerCase().includes(q)):data;
+  let html='',ym='';
+  for(const s of rows){const t=ymd(s.date)||{y:'',m:'',d:'',w:''};const k=`${t.y}년 ${t.m}월`;
+    if(k!==ym){ym=k;html+=`<h3 class="month">${E(k)}</h3>`}
+    html+=`<button class="card" data-id="${E(s.id)}"><div class="dt"><b>${E(String(t.d).padStart(2,'0'))}</b><span>${E(t.w)}요일</span></div><div class="cb"><div class="t">${E(s.title)}</div><div class="r">${E(s.ref)}</div><div class="m">${E([s.place,s.preacher].filter(Boolean).join(' · '))}</div></div>${IC('chevron-right')}</button>`}
+  if(!data.length){
+    if(!cfg.url)html=`<div class="empty">${ST('empty-connection')}<b>저장소를 연결해 주세요</b><p>설정에서 웹앱 URL과 비밀번호를 입력하면<br>기록을 불러올 수 있습니다.</p><button class="btn" data-act="set">설정으로 이동</button></div>`;
+    else if(loadState==='error')html=`<div class="empty">${ST('empty-connection')}<b>연결할 수 없습니다</b><p>${E(loadErr)}</p><div style="display:grid;gap:8px;max-width:280px;margin:0 auto"><button class="btn" data-act="retry">다시 시도</button><button class="btn sec" data-act="set">설정 확인</button></div></div>`;
+    else if(loadState==='loading')html=`<div class="empty"><p>기록을 불러오는 중…</p></div>`;
+    else html=`<div class="empty">${ST('empty-sermons')}<b>아직 기록된 설교가 없습니다</b><p>예배 중 적은 설교를 붙여 넣으면<br>AI가 세 장의 노트로 정리합니다.</p><button class="btn" data-act="add">첫 설교 등록</button></div>`;
+  }else if(!rows.length)html=`<div class="empty"><p>"${E(q)}"에 맞는 설교가 없습니다.</p></div>`;
+  $('cards').innerHTML=html;
+}
+$('q').addEventListener('input',list);
+
+/* B. 상세 */
 function show(id){
-  const s=data.find(x=>x.id===id);if(!s)return list();cur=s;only('view');$('hd').textContent=s.date;
-  $('vref').textContent=s.ref;$('vt').textContent=s.title;
-  $('vm').innerHTML=[day(s.date),s.place,s.preacher&&s.preacher+' 설교'].filter(Boolean).map(x=>`<span>${E(x)}</span>`).join('');
-  $('p0').innerHTML=(s.scripture||[]).map(b=>`<div class="vref">${E(b.ref)}</div>`+(b.verses||[]).map(v=>`<p class="verse serif"><sup>${E(v[0])}</sup>${E(v[1])}</p>`).join('')).join('')+(s.version?`<p class="small">${E(s.version)}</p>`:'');
-  const sm=s.summary||{};
-  $('p1').innerHTML=(sm.lead?`<p class="lead">${E(sm.lead)}</p>`:'')+
-    (sm.points||[]).map((p,i)=>{const g=p.svg?safeSvg(p.svg):'';return `<div class="pt"><h3><span>${i+1}</span>${E(p.head)}</h3>${P(p.body)}${g?`<figure>${g}${p.cap?`<figcaption>${E(p.cap)}</figcaption>`:''}</figure>`:''}</div>`}).join('')+
-    (sm.apply?`<div class="apply"><b>삶에 적용</b>${E(sm.apply)}</div>`:'')+
-    `<div class="acts"><button type="button" class="pri" id="bShare" disabled>이미지 만드는 중…</button>${s.original?'<button type="button" class="ghost" id="tg">설교 원문 보기</button>':''}</div><div class="orig" id="og" hidden>${E(s.original)}</div>`+
-    `<div class="acts" style="margin-top:30px"><button type="button" class="ghost danger" id="bDel">이 설교 삭제</button></div>`;
-  $('p2').innerHTML=(s.deeper||[]).map(d=>`<div class="pt"><h3>${E(d.head)}</h3>${P(d.body)}</div>`).join('')||'<p class="small">추가 해설이 없습니다.</p>';
-  const tg=$('tg');if(tg)tg.onclick=()=>{const o=$('og');o.hidden=!o.hidden;tg.textContent=o.hidden?'설교 원문 보기':'설교 원문 접기'};
-  $('bShare').onclick=share;$('bDel').onclick=del;
+  const s=data.find(x=>x.id===id);if(!s){list();return}
+  cur=s;only('view','목록');
+  $('vd').textContent=day(s.date);$('vt').textContent=s.title;$('vref').textContent=s.ref;
+  $('vm').textContent=[s.place,s.preacher].filter(Boolean).join(' · ');
+  $('p0').innerHTML=(s.scripture||[]).map(b=>`<div class="vref">${E(b.ref)}</div>`+(b.verses||[]).map(v=>`<p class="verse"><sup>${E(v[0])}</sup><span>${E(v[1])}</span></p>`).join('')).join('')+(s.version?`<p class="small">${E(s.version)}</p>`:'')||'<p class="small">본문이 없습니다.</p>';
+  const sm=s.summary||{},ap=String(sm.apply||'').split(/\s*·\s*/).filter(Boolean);
+  $('p1').innerHTML=(sm.lead?`<div class="lead"><b>한 줄 요약</b><p>${E(sm.lead)}</p></div>`:'')+
+    (sm.points||[]).map((p,i)=>{const g=p.svg?safeSvg(p.svg):'';return `<div class="pt"><h3><span class="no">${String(i+1).padStart(2,'0')}</span><span>${E(p.head)}</span></h3>${P(p.body)}${g?`<figure>${g}${p.cap?`<figcaption>${E(p.cap)}</figcaption>`:''}</figure>`:''}</div>`}).join('')+
+    (ap.length?`<div class="apply"><b>삶에 적용</b><ul>${ap.map(a=>`<li>${E(a)}</li>`).join('')}</ul></div>`:'')+
+    `<button class="btn" id="bShare" disabled>${IC('share','shi')}<span>이미지 만드는 중…</span></button>`+
+    (s.original?`<button class="link" id="tg" aria-expanded="false"><span>설교 원문 보기</span>${IC('chevron-down')}</button><div class="orig" id="og" hidden>${E(s.original)}</div>`:'')+
+    `<div class="delw"><button class="btn del" id="bDel">${IC('trash')}<span>이 설교 삭제</span></button></div>`;
+  $('p2').innerHTML=(s.deeper||[]).map(d=>`<div class="dp"><h3>${E(d.head)}</h3>${P(d.body)}</div>`).join('')||'<p class="small">추가 해설이 없습니다.</p>';
+  // 주요 버튼(채움색) 안의 아이콘은 반대 테마 아이콘 사용
+  document.querySelectorAll('#bShare .shi').forEach(im=>im.src=im.src.replace(/\/(light|dark)\//,m=>m==='/light/'?'/dark/':'/light/'));
+  const tg=$('tg');if(tg)tg.onclick=()=>{const o=$('og');o.hidden=!o.hidden;tg.setAttribute('aria-expanded',!o.hidden);tg.querySelector('span').textContent=o.hidden?'설교 원문 보기':'설교 원문 접기'};
+  $('bShare').onclick=share;$('bDel').onclick=del;delArm=0;
   go(0,true);shareFile=null;prepShare(s);
 }
 
-/* ---- 탭/스와이프 ---- */
+/* 탭 · 스와이프 */
 const tabs=[...document.querySelectorAll('.tabs button')],pages=$('pages');
 const mark=i=>tabs.forEach((b,k)=>b.setAttribute('aria-selected',k===i));
 function go(i,inst){pages.scrollTo({left:pages.clientWidth*i,behavior:inst?'instant':'smooth'});mark(i)}
@@ -187,79 +292,105 @@ tabs.forEach(b=>b.onclick=()=>go(+b.dataset.i));
 pages.addEventListener('scroll',()=>mark(Math.round(pages.scrollLeft/pages.clientWidth)),{passive:true});
 addEventListener('keydown',e=>{if($('view').hidden||/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;const c=Math.round(pages.scrollLeft/pages.clientWidth);if(e.key==='ArrowRight')go(Math.min(2,c+1));if(e.key==='ArrowLeft')go(Math.max(0,c-1))});
 
-/* ---- 라우팅 ---- */
-const route=()=>{const h=location.hash.slice(1);if(h==='new'){only('add');$('hd').textContent='새 설교'}else if(h==='settings'){only('set');$('hd').textContent='설정';$('sUrl').value=cfg.url||'';$('sKey').value=cfg.key||''}else if(h)show(h);else list()};
+/* 라우팅 */
+function openSet(){only('set','설정');$('sUrl').value=cfg.url||'';$('sKey').value=cfg.key||'';$('sMsg').hidden=true}
+const route=()=>{const h=location.hash.slice(1);if(h==='new'){only('add','새 설교');upd()}else if(h==='settings')openSet();else if(h)show(h);else list()};
 addEventListener('hashchange',route);
-$('cards').onclick=e=>{const c=e.target.closest('.card');if(c)location.hash=c.dataset.id};
+$('cards').onclick=e=>{const c=e.target.closest('.card');if(c){location.hash=c.dataset.id;return}const a=e.target.closest('[data-act]');if(a)act(a.dataset.act)};
+$('status').onclick=e=>{const a=e.target.closest('[data-act]');if(a)act(a.dataset.act)};
+function act(a){if(a==='set')location.hash='settings';if(a==='add')location.hash='new';if(a==='retry')refresh()}
 $('back').onclick=()=>{location.hash=''};
 $('bAdd').onclick=()=>{location.hash='new'};
 $('bSet').onclick=()=>{location.hash='settings'};
 
-/* ---- 설정 ---- */
-$('set').onsubmit=async e=>{e.preventDefault();cfg={url:$('sUrl').value.trim(),key:$('sKey').value};LS.set('sn_cfg',cfg);
-  const m=$('sMsg');m.hidden=false;m.className='msg';m.textContent='연결 확인 중…';
-  try{setData((await api({action:'list'})).sermons);m.textContent=`연결되었습니다. 설교 ${data.length}편을 불러왔습니다.`;setTimeout(()=>location.hash='',800)}catch(er){m.className='msg err';m.textContent=er.message}};
-
-/* ---- 등록 ---- */
-const last=LS.get('sn_last',{});$('fDate').value=today();$('fPlace').value=last.place||'';$('fPreacher').value=last.preacher||'';
-const draft=LS.get('sn_draft',{});['fTitle','fRef','fRaw'].forEach(k=>{if(draft[k])$(k).value=draft[k]});
-$('add').addEventListener('input',()=>LS.set('sn_draft',{fTitle:$('fTitle').value,fRef:$('fRef').value,fRaw:$('fRaw').value}));
-$('add').onsubmit=async e=>{e.preventDefault();const b=$('fGo'),m=$('fMsg');b.disabled=true;m.hidden=false;m.className='msg';
-  m.innerHTML='<span class="spin"></span>제미나이가 말씀을 정리하는 중입니다. 30초~1분 정도 걸립니다.';
-  const meta={date:$('fDate').value,place:$('fPlace').value.trim(),preacher:$('fPreacher').value.trim(),title:$('fTitle').value.trim(),ref:$('fRef').value.trim()};
-  try{const j=await api({action:'add',meta,raw:$('fRaw').value});
-    LS.set('sn_last',{place:meta.place,preacher:meta.preacher});LS.set('sn_draft',{});['fTitle','fRef','fRaw'].forEach(k=>$(k).value='');
-    setData([...data,j.sermon]);m.hidden=true;location.hash=j.sermon.id;
-  }catch(er){m.className='msg err';m.textContent='저장하지 못했습니다: '+er.message+' (작성한 내용은 남아 있습니다)'}
+/* D. 설정 */
+$('eye').onclick=()=>{const k=$('sKey'),show=k.type==='password';k.type=show?'text':'password';$('eye').setAttribute('aria-label',show?'비밀번호 가리기':'비밀번호 보기');$('eye').innerHTML=IC(show?'eye-off':'eye')};
+$('setF').onsubmit=async e=>{e.preventDefault();cfg={url:$('sUrl').value.trim(),key:$('sKey').value};LS.set('sn_cfg',cfg);
+  const m=$('sMsg'),b=$('sGo');m.hidden=false;b.disabled=true;m.innerHTML=`<div class="box">${IC('refresh')}<span>연결 확인 중…</span></div>`;
+  try{setData((await api({action:'list'})).sermons);loadState='';
+    m.innerHTML=`<div class="box">${ST('success','st')}<div><b>연결 성공</b>설교 ${data.length}편을 불러왔습니다.</div></div>`;
+    setTimeout(()=>{if(location.hash==='#settings')location.hash=''},1200)}
+  catch(er){m.innerHTML=`<div class="box err">${IC('alert')}<div><b>연결할 수 없습니다</b>${E(er.message)} 입력 내용은 유지됩니다.</div></div>`}
   b.disabled=false};
 
-/* ---- 삭제 ---- */
-let delArm=0;
-async function del(){const b=$('bDel');if(Date.now()-delArm>4000){delArm=Date.now();b.textContent='한 번 더 누르면 삭제됩니다';return}
-  b.disabled=true;b.textContent='삭제 중…';try{await api({action:'delete',id:cur.id});setData(data.filter(x=>x.id!==cur.id));location.hash=''}catch(er){b.disabled=false;b.textContent='삭제 실패: '+er.message}}
+/* C. 등록 */
+const last=LS.get('sn_last',{});$('fDate').value=today();$('fPlace').value=last.place||'';$('fPreacher').value=last.preacher||'';
+const draft=LS.get('sn_draft',{});['fTitle','fRef','fRaw'].forEach(k=>{if(draft[k])$(k).value=draft[k]});
+let busy=false,svT;
+function upd(){$('fGo').disabled=busy||!$('fRaw').value.trim()}
+$('addF').addEventListener('input',()=>{LS.set('sn_draft',{fTitle:$('fTitle').value,fRef:$('fRef').value,fRaw:$('fRaw').value});upd();
+  clearTimeout(svT);svT=setTimeout(()=>{$('fSaved').innerHTML=IC('check')+'임시저장 완료'},400)});
+let ldT;
+function busyOn(on){busy=on;$('addF').hidden=on;$('busy').hidden=!on;upd();clearInterval(ldT);
+  if(on&&!matchMedia('(prefers-reduced-motion: reduce)').matches){let f=1;ldT=setInterval(()=>{f=f%3+1;$('ld').src=`assets/states/${dark()?'dark':'light'}/loading-0${f}.png`},600)}
+  else $('ld').src=`assets/states/${dark()?'dark':'light'}/loading-01.png`}
+$('addF').onsubmit=async e=>{e.preventDefault();if(busy||!$('fRaw').value.trim())return;
+  const m=$('fMsg');m.hidden=true;busyOn(true);
+  const meta={date:$('fDate').value,place:$('fPlace').value.trim(),preacher:$('fPreacher').value.trim(),title:$('fTitle').value.trim(),ref:$('fRef').value.trim()};
+  try{const j=await api({action:'add',meta,raw:$('fRaw').value});
+    LS.set('sn_last',{place:meta.place,preacher:meta.preacher});LS.set('sn_draft',{});['fTitle','fRef','fRaw'].forEach(k=>$(k).value='');$('fSaved').innerHTML='';
+    setData([...data,j.sermon]);busyOn(false);location.hash=j.sermon.id;
+  }catch(er){busyOn(false);m.hidden=false;m.innerHTML=`<div class="box err">${IC('alert')}<div><b>저장하지 못했습니다</b>${E(er.message)} 작성한 내용은 그대로 남아 있습니다.</div></div>`}};
 
-/* ---- PNG 공유 카드 ---- */
+/* 삭제 (두 번 확인) */
+let delArm=0;
+async function del(){const b=$('bDel'),t=b.querySelector('span');if(Date.now()-delArm>4000){delArm=Date.now();t.textContent='한 번 더 누르면 삭제됩니다';return}
+  b.disabled=true;t.textContent='삭제 중…';try{await api({action:'delete',id:cur.id});setData(data.filter(x=>x.id!==cur.id));location.hash=''}catch(er){b.disabled=false;delArm=0;t.textContent='삭제 실패: '+er.message}}
+
+/* 공유 이미지 (Canvas) */
+const imgCache={};
+const loadImg=src=>imgCache[src]||(imgCache[src]=new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src}));
 async function prepShare(s){
-  try{await Promise.all(['700 60px "Gowun Batang"','400 30px "Noto Sans KR"','600 30px "Noto Sans KR"','800 30px "Noto Sans KR"'].map(f=>document.fonts.load(f)))}catch{}
-  const c=drawCard(s);const blob=await new Promise(r=>c.toBlob(r,'image/png'));
-  if(cur!==s)return;shareFile=new File([blob],`sermon-${s.date}.png`,{type:'image/png'});
-  const b=$('bShare');if(b){b.disabled=false;b.textContent='이미지로 공유 (카카오톡)'}
+  try{await Promise.all(['700 64px "Gowun Batang"','400 31px "Noto Sans KR"','700 38px "Noto Sans KR"'].map(f=>document.fonts.load(f)))}catch{}
+  const [mw,mn]=await Promise.all([loadImg('assets/share/brand-mark-white-192.png'),loadImg('assets/share/brand-mark-navy-192.png')]);
+  let blob=null;try{blob=await new Promise(r=>drawCard(s,mw,mn).toBlob(r,'image/png'))}catch{}
+  if(cur!==s)return;const b=$('bShare');if(!b)return;
+  if(!blob){b.querySelector('span').textContent='이미지를 만들지 못했습니다';return}
+  shareFile=new File([blob],`sermon-${s.date}.png`,{type:'image/png'});b.disabled=false;b.querySelector('span').textContent='이미지로 공유';
 }
 function wrap(x,t,w){const out=[];for(const para of String(t||'').split('\n')){let line='';for(const tok of para.split(/(\s+)/)){if(x.measureText(line+tok).width<=w){line+=tok;continue}
   if(line.trim())out.push(line.trimEnd());line=tok.trimStart();while(x.measureText(line).width>w){let i=line.length;while(i>1&&x.measureText(line.slice(0,i)).width>w)i--;out.push(line.slice(0,i));line=line.slice(i)}}
   out.push(line.trimEnd())}return out}
-function drawCard(s){
-  const W=1080,pad=84,inner=W-pad*2,sm=s.summary||{};
-  const c=document.createElement('canvas');c.width=W;c.height=8000;const x=c.getContext('2d');x.textBaseline='top';
-  const text=(t,font,col,lh,w=inner,lx=pad,y0)=>{x.font=font;x.fillStyle=col;const ls=wrap(x,t,w);ls.forEach((l,i)=>x.fillText(l,lx,y0+i*lh));return y0+ls.length*lh};
+function drawCard(s,markW,markN){
+  const W=1080,X=84,IN=912,sm=s.summary||{},NAVY='#263C59',INK='#202832',SUB='#6C7783',SOFT='#F2F5F8',LINE='#DCE3EA';
+  const SERIF='"Gowun Batang","Noto Serif KR",serif',SANS='"Noto Sans KR",sans-serif';
+  const c=document.createElement('canvas');c.width=W;c.height=12000;const x=c.getContext('2d');x.textBaseline='top';
+  const text=(t,font,col,lh,w,lx,y0)=>{x.font=font;x.fillStyle=col;const ls=wrap(x,t,w);ls.forEach((l,i)=>x.fillText(l,lx,y0+i*lh));return y0+ls.length*lh};
+  const meas=(t,font,w)=>{x.font=font;return wrap(x,t,w).length};
   x.fillStyle='#fff';x.fillRect(0,0,W,c.height);
-  // 머리 띠
-  let y=pad;const tmp=[];
-  x.font='700 64px "Gowun Batang"';const tl=wrap(x,s.title,inner).length;
-  const headH=pad+40+22+tl*82+22+44+pad*0.7;
-  x.fillStyle='#1f3a6e';x.fillRect(0,0,W,headH);
-  y=text([day(s.date),s.place,s.preacher].filter(Boolean).join('  ·  '),'400 30px "Noto Sans KR"','#c9d6f2',40,inner,pad,y)+22;
-  y=text(s.title,'700 64px "Gowun Batang"','#fff',82,inner,pad,y)+22;
-  y=text(s.ref,'600 34px "Noto Sans KR"','#ffffff',44,inner,pad,y);
-  y=headH+56;
+  // 머리 띠 (제목 길이에 맞춰 높이 계산)
+  const t=ymd(s.date),dstr=t?`${t.y}.${String(t.m).padStart(2,'0')}.${String(t.d).padStart(2,'0')}`:s.date;
+  const meta=[dstr,s.place,s.preacher].filter(Boolean).join('  ·  ');
+  const TF=`700 64px ${SERIF}`,tl=meas(s.title,TF,IN-100);
+  const headH=72+36+28+tl*90+20+44+72;
+  x.fillStyle=NAVY;x.fillRect(0,0,W,headH);
+  if(markW)x.drawImage(markW,W-X-72,60,72,72);
+  let y=72;
+  y=text(meta,`400 26px ${SANS}`,'#C9D4E3',36,IN-100,X,y)+28;
+  y=text(s.title,TF,'#FFFFFF',90,IN-100,X,y)+20;
+  text(s.ref,`700 32px ${SANS}`,'#BFD2E9',44,IN,X,y);
+  y=headH+48;
   // 한 줄 요약
-  if(sm.lead){x.font='600 38px "Noto Sans KR"';const ls=wrap(x,sm.lead,inner-64);const h=ls.length*58+56;
-    x.fillStyle='#f4f6f9';x.beginPath();x.roundRect(pad,y,inner,h,24);x.fill();
-    x.fillStyle='#141821';ls.forEach((l,i)=>x.fillText(l,pad+32,y+28+i*58));y+=h+56}
+  if(sm.lead){const LF=`700 38px ${SANS}`;const n=meas(sm.lead,LF,IN-80);const h=40+36+14+n*58+40;
+    x.fillStyle=SOFT;x.beginPath();x.roundRect(X,y,IN,h,12);x.fill();
+    text('한 줄 요약',`700 26px ${SANS}`,NAVY,36,IN-80,X+40,y+40);
+    text(sm.lead,LF,INK,58,IN-80,X+40,y+40+36+14);y+=h+48}
   // 포인트
   (sm.points||[]).forEach((p,i)=>{
-    x.fillStyle='#1f3a6e';x.beginPath();x.arc(pad+26,y+26,26,0,7);x.fill();
-    x.font='800 28px "Noto Sans KR"';x.fillStyle='#fff';x.textAlign='center';x.fillText(i+1,pad+26,y+10);x.textAlign='left';
-    y=text(p.head,'800 38px "Noto Sans KR"','#141821',52,inner-74,pad+74,y)+12;
-    y=text(String(p.body||'').replace(/\n{2,}/g,'\n'),'400 31px "Noto Sans KR"','#3a4150',50,inner-74,pad+74,y)+44});
-  // 적용
-  if(sm.apply){const items=String(sm.apply).split(/\s*·\s*/).filter(Boolean);const y0=y;
-    y=text('삶에 적용','800 32px "Noto Sans KR"','#1f3a6e',46,inner-40,pad+36,y)+8;
-    items.forEach(it=>{y=text('•  '+it,'400 31px "Noto Sans KR"','#141821',48,inner-40,pad+36,y)});
-    x.fillStyle='#1f3a6e';x.fillRect(pad,y0,8,y-y0);y+=50}
+    x.fillStyle=NAVY;x.beginPath();x.roundRect(X,y+6,56,44,8);x.fill();
+    x.font=`700 26px ${SANS}`;x.fillStyle='#fff';x.textAlign='center';x.fillText(String(i+1).padStart(2,'0'),X+28,y+14);x.textAlign='left';
+    y=text(p.head,`700 38px ${SANS}`,INK,56,IN-76,X+76,y)+10;
+    y=text(String(p.body||'').replace(/\n{2,}/g,'\n'),`400 31px ${SANS}`,'#3E4853',51,IN-76,X+76,y)+24;
+    x.fillStyle=LINE;x.fillRect(X,y,IN,2);y+=48});
+  // 삶에 적용
+  const ap=String(sm.apply||'').split(/\s*·\s*/).filter(Boolean);
+  if(ap.length){const y0=y;y=text('삶에 적용',`700 31px ${SANS}`,NAVY,48,IN-40,X+32,y)+8;
+    ap.forEach(a=>{y=text('•  '+a,`400 31px ${SANS}`,INK,51,IN-40,X+32,y)+4});
+    x.fillStyle=NAVY;x.fillRect(X,y0,6,y-y0);y+=48}
   // 바닥글
-  x.fillStyle='#e6e8ec';x.fillRect(pad,y,inner,2);y+=26;
-  y=text('설교 노트','600 26px "Noto Sans KR"','#8a93a3',36,inner,pad,y)+pad*0.6;
+  x.fillStyle=LINE;x.fillRect(X,y,IN,2);y+=28;
+  if(markN)x.drawImage(markN,X,y-2,40,40);
+  text('설교 노트',`700 26px ${SANS}`,SUB,36,IN,X+(markN?52:0),y);y+=36+64;
   const o=document.createElement('canvas');o.width=W;o.height=Math.ceil(y);o.getContext('2d').drawImage(c,0,0);return o;
 }
 async function share(){
