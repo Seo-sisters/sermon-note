@@ -107,7 +107,7 @@ input:focus-visible,textarea:focus-visible,button:focus-visible,.card:focus-visi
 .tabs{display:flex;border-bottom:1px solid var(--line);position:sticky;top:56px;background:var(--bg);z-index:4;margin:0 -20px;padding:0 20px}
 .tabs button{flex:1;border:0;background:none;height:48px;font-size:15px;color:var(--sub);border-bottom:2px solid transparent;margin-bottom:-1px}
 .tabs button[aria-selected=true]{color:var(--ink);font-weight:700;border-color:var(--ac)}
-.pages{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -20px}
+.pages{display:flex;align-items:flex-start;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -20px}
 .pages::-webkit-scrollbar{display:none}
 .pg{flex:0 0 100%;scroll-snap-align:start;padding:22px 20px 64px}
 .vref{font-weight:700;font-size:16px;margin:24px 0 10px}
@@ -125,6 +125,10 @@ input:focus-visible,textarea:focus-visible,button:focus-visible,.card:focus-visi
 .pt figure{margin:12px 0 4px;border:1px solid var(--line);border-radius:var(--r);padding:12px;text-align:center;color:var(--ink)}
 .pt figure svg{max-width:100%;height:auto}
 .pt figcaption{font-size:13px;color:var(--sub);margin-top:4px}
+.pt figure.scene{margin:14px 0 4px;border:0;padding:0}
+.scene img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:var(--r);background:var(--soft)}
+.scene figcaption{text-align:center;font-size:13px;color:var(--sub);margin-top:6px}
+.ill{margin:16px 0 0}
 .apply{border-inline-start:3px solid var(--ac);padding:2px 0 2px 14px;margin:20px 0 24px}
 .apply b{display:block;font-size:15px;color:var(--ac);margin-bottom:2px}
 .apply ul{margin:0;padding-left:18px}
@@ -175,7 +179,7 @@ label i{color:var(--danger);font-style:normal}
   </form>
   <div class="busy" id="busy" hidden role="status" aria-live="polite">
     <img id="ld" src="assets/states/light/loading-01.png" alt="">
-    <b>말씀을 정리하고 있습니다</b><p>30초~1분 정도 걸립니다.<br>작성 내용은 그대로 보존됩니다.</p>
+    <b>말씀을 정리하고 있습니다</b><p>정리와 장면 그림까지 1~2분 정도 걸립니다.<br>작성 내용은 그대로 보존됩니다.</p>
   </div>
 </section>
 
@@ -204,7 +208,14 @@ const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMon
 const ymd=d=>{const [y,m,dd]=String(d).split('-').map(Number);return y?{y,m,d:dd,w:'일월화수목금토'[new Date(y,m-1,dd).getDay()]}:null};
 const day=d=>{const t=ymd(d);return t?`${t.y}. ${t.m}. ${t.d}. (${t.w})`:(d||'')};
 
-let cfg=LS.get('sn_cfg',{}),data=LS.get('sn_cache',[]),cur=null,shareFile=null,loadState='',loadErr='';
+let cfg=LS.get('sn_cfg',{}),data=LS.get('sn_cache',[]),cur=null,shareFile=null,loadState='',loadErr='',warnMsg='',keepTab=0;
+const hasImg=s=>(s.summary?.points||[]).some(p=>p.img);
+/* 그림 캐시: 메모리 + IndexedDB */
+const idb=(()=>{let p;const db=()=>p||(p=new Promise((r,j)=>{const q=indexedDB.open('sn',1);q.onupgradeneeded=()=>q.result.createObjectStore('img');q.onsuccess=()=>r(q.result);q.onerror=()=>j(q.error)}));
+  return{async get(k){try{const d=await db();return await new Promise(r=>{const q=d.transaction('img').objectStore('img').get(k);q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)})}catch{return null}},
+         async set(k,v){try{(await db()).transaction('img','readwrite').objectStore('img').put(v,k)}catch{}}}})();
+const imgMem={};
+async function imgGet(id){if(imgMem[id])return imgMem[id];let v=await idb.get(id);if(!v){v=(await api({action:'img',file:id})).data;idb.set(id,v)}return imgMem[id]=v}
 
 async function api(body){
   if(!cfg.url)throw new Error('설정에서 웹앱 URL과 비밀번호를 먼저 입력해 주세요.');
@@ -271,23 +282,30 @@ function show(id){
   $('p0').innerHTML=(s.scripture||[]).map(b=>`<div class="vref">${E(b.ref)}</div>`+(b.verses||[]).map(v=>`<p class="verse"><sup>${E(v[0])}</sup><span>${E(v[1])}</span></p>`).join('')).join('')+(s.version?`<p class="small">${E(s.version)}</p>`:'')||'<p class="small">본문이 없습니다.</p>';
   const sm=s.summary||{},ap=String(sm.apply||'').split(/\s*·\s*/).filter(Boolean);
   $('p1').innerHTML=(sm.lead?`<div class="lead"><b>한 줄 요약</b><p>${E(sm.lead)}</p></div>`:'')+
-    (sm.points||[]).map((p,i)=>{const g=p.svg?safeSvg(p.svg):'';return `<div class="pt"><h3><span class="no">${String(i+1).padStart(2,'0')}</span><span>${E(p.head)}</span></h3>${P(p.body)}${g?`<figure>${g}${p.cap?`<figcaption>${E(p.cap)}</figcaption>`:''}</figure>`:''}</div>`}).join('')+
+    (sm.points||[]).map((p,i)=>{const g=!p.img&&p.svg?safeSvg(p.svg):'';return `<div class="pt"><h3><span class="no">${String(i+1).padStart(2,'0')}</span><span>${E(p.head)}</span></h3>${P(p.body)}${p.img?`<figure class="scene"><img data-file="${E(p.img)}" alt="${E(p.imgCap||'설교 장면 그림')}">${p.imgCap?`<figcaption>${E(p.imgCap)}</figcaption>`:''}</figure>`:''}${g?`<figure>${g}${p.cap?`<figcaption>${E(p.cap)}</figcaption>`:''}</figure>`:''}</div>`}).join('')+
     (ap.length?`<div class="apply"><b>삶에 적용</b><ul>${ap.map(a=>`<li>${E(a)}</li>`).join('')}</ul></div>`:'')+
-    `<button class="btn" id="bShare" disabled>${IC('share','shi')}<span>이미지 만드는 중…</span></button>`+
+    (hasImg(s)?'':`<button class="btn sec ill" id="bIll">${IC('edit')}<span>장면 그림 만들기</span></button><div id="illMsg"></div>`)+
+    `<button class="btn" id="bShare" disabled style="margin-top:12px">${IC('share','shi')}<span>이미지 만드는 중…</span></button>`+
     (s.original?`<button class="link" id="tg" aria-expanded="false"><span>설교 원문 보기</span>${IC('chevron-down')}</button><div class="orig" id="og" hidden>${E(s.original)}</div>`:'')+
     `<div class="delw"><button class="btn del" id="bDel">${IC('trash')}<span>이 설교 삭제</span></button></div>`;
   $('p2').innerHTML=(s.deeper||[]).map(d=>`<div class="dp"><h3>${E(d.head)}</h3>${P(d.body)}</div>`).join('')||'<p class="small">추가 해설이 없습니다.</p>';
   // 주요 버튼(채움색) 안의 아이콘은 반대 테마 아이콘 사용
   document.querySelectorAll('#bShare .shi').forEach(im=>im.src=im.src.replace(/\/(light|dark)\//,m=>m==='/light/'?'/dark/':'/light/'));
   const tg=$('tg');if(tg)tg.onclick=()=>{const o=$('og');o.hidden=!o.hidden;tg.setAttribute('aria-expanded',!o.hidden);tg.querySelector('span').textContent=o.hidden?'설교 원문 보기':'설교 원문 접기'};
-  $('bShare').onclick=share;$('bDel').onclick=del;delArm=0;
-  go(0,true);shareFile=null;prepShare(s);
+  $('bShare').onclick=share;$('bDel').onclick=del;delArm=0;if($('bIll'))$('bIll').onclick=illus;
+  if(warnMsg){$('p1').insertAdjacentHTML('afterbegin',`<div class="box err" style="margin-bottom:14px">${IC('alert')}<div><b>그림 없이 저장했습니다</b>${E(warnMsg)}</div></div>`);warnMsg=''}
+  $('p1').querySelectorAll('img[data-file]').forEach(im=>imgGet(im.dataset.file).then(u=>{im.src=u;fit()}).catch(()=>{im.alt='그림을 불러오지 못했습니다'}));
+  curTab=-1;go(keepTab||0,true);keepTab=0;shareFile=null;prepShare(s);
 }
 
 /* 탭 · 스와이프 */
 const tabs=[...document.querySelectorAll('.tabs button')],pages=$('pages');
-const mark=i=>tabs.forEach((b,k)=>b.setAttribute('aria-selected',k===i));
+let curTab=0;
+function fit(){const pg=$('p'+curTab);if(pg)pages.style.height=pg.offsetHeight+'px'}
+function toTop(){const a=pages.getBoundingClientRect().top+scrollY-56-48;if(scrollY>a)scrollTo({top:a,behavior:'instant'})}
+const mark=i=>{const ch=i!==curTab;curTab=i;tabs.forEach((b,k)=>b.setAttribute('aria-selected',k===i));fit();if(ch)toTop()};
 function go(i,inst){pages.scrollTo({left:pages.clientWidth*i,behavior:inst?'instant':'smooth'});mark(i)}
+const ro=new ResizeObserver(fit);['p0','p1','p2'].forEach(k=>ro.observe($(k)));
 tabs.forEach(b=>b.onclick=()=>go(+b.dataset.i));
 pages.addEventListener('scroll',()=>mark(Math.round(pages.scrollLeft/pages.clientWidth)),{passive:true});
 addEventListener('keydown',e=>{if($('view').hidden||/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;const c=Math.round(pages.scrollLeft/pages.clientWidth);if(e.key==='ArrowRight')go(Math.min(2,c+1));if(e.key==='ArrowLeft')go(Math.max(0,c-1))});
@@ -329,8 +347,13 @@ $('addF').onsubmit=async e=>{e.preventDefault();if(busy||!$('fRaw').value.trim()
   const meta={date:$('fDate').value,place:$('fPlace').value.trim(),preacher:$('fPreacher').value.trim(),title:$('fTitle').value.trim(),ref:$('fRef').value.trim()};
   try{const j=await api({action:'add',meta,raw:$('fRaw').value});
     LS.set('sn_last',{place:meta.place,preacher:meta.preacher});LS.set('sn_draft',{});['fTitle','fRef','fRaw'].forEach(k=>$(k).value='');$('fSaved').innerHTML='';
-    setData([...data,j.sermon]);busyOn(false);location.hash=j.sermon.id;
+    warnMsg=j.warn||'';setData([...data,j.sermon]);busyOn(false);keepTab=1;location.hash=j.sermon.id;
   }catch(er){busyOn(false);m.hidden=false;m.innerHTML=`<div class="box err">${IC('alert')}<div><b>저장하지 못했습니다</b>${E(er.message)} 작성한 내용은 그대로 남아 있습니다.</div></div>`}};
+
+/* 기존 설교에 장면 그림 추가 */
+async function illus(){const b=$('bIll'),t=b.querySelector('span'),id=cur.id;b.disabled=true;t.textContent='그림을 그리는 중… (1분 정도)';$('illMsg').innerHTML='';
+  try{const j=await api({action:'illustrate',id});setData(data.map(x=>x.id===id?j.sermon:x));if(cur&&cur.id===id){keepTab=1;show(id)}}
+  catch(er){b.disabled=false;t.textContent='장면 그림 만들기';$('illMsg').innerHTML=`<div class="box err" style="margin-top:10px">${IC('alert')}<div><b>그림을 만들지 못했습니다</b>${E(er.message)}</div></div>`}}
 
 /* 삭제 (두 번 확인) */
 let delArm=0;
@@ -343,7 +366,8 @@ const loadImg=src=>imgCache[src]||(imgCache[src]=new Promise(r=>{const i=new Ima
 async function prepShare(s){
   try{await Promise.all(['700 64px "Gowun Batang"','400 31px "Noto Sans KR"','700 38px "Noto Sans KR"'].map(f=>document.fonts.load(f)))}catch{}
   const [mw,mn]=await Promise.all([loadImg('assets/share/brand-mark-white-192.png'),loadImg('assets/share/brand-mark-navy-192.png')]);
-  let blob=null;try{blob=await new Promise(r=>drawCard(s,mw,mn).toBlob(r,'image/png'))}catch{}
+  const ip=(s.summary?.points||[]).find(p=>p.img);let sc=null;if(ip){try{sc=await loadImg(await imgGet(ip.img))}catch{}}
+  let blob=null;try{blob=await new Promise(r=>drawCard(s,mw,mn,sc,ip&&ip.imgCap).toBlob(r,'image/png'))}catch{}
   if(cur!==s)return;const b=$('bShare');if(!b)return;
   if(!blob){b.querySelector('span').textContent='이미지를 만들지 못했습니다';return}
   shareFile=new File([blob],`sermon-${s.date}.png`,{type:'image/png'});b.disabled=false;b.querySelector('span').textContent='이미지로 공유';
@@ -351,7 +375,7 @@ async function prepShare(s){
 function wrap(x,t,w){const out=[];for(const para of String(t||'').split('\n')){let line='';for(const tok of para.split(/(\s+)/)){if(x.measureText(line+tok).width<=w){line+=tok;continue}
   if(line.trim())out.push(line.trimEnd());line=tok.trimStart();while(x.measureText(line).width>w){let i=line.length;while(i>1&&x.measureText(line.slice(0,i)).width>w)i--;out.push(line.slice(0,i));line=line.slice(i)}}
   out.push(line.trimEnd())}return out}
-function drawCard(s,markW,markN){
+function drawCard(s,markW,markN,scene,sceneCap){
   const W=1080,X=84,IN=912,sm=s.summary||{},NAVY='#263C59',INK='#202832',SUB='#6C7783',SOFT='#F2F5F8',LINE='#DCE3EA';
   const SERIF='"Gowun Batang","Noto Serif KR",serif',SANS='"Noto Sans KR",sans-serif';
   const c=document.createElement('canvas');c.width=W;c.height=12000;const x=c.getContext('2d');x.textBaseline='top';
@@ -375,6 +399,9 @@ function drawCard(s,markW,markN){
     x.fillStyle=SOFT;x.beginPath();x.roundRect(X,y,IN,h,12);x.fill();
     text('한 줄 요약',`700 26px ${SANS}`,NAVY,36,IN-80,X+40,y+40);
     text(sm.lead,LF,INK,58,IN-80,X+40,y+40+36+14);y+=h+48}
+  // 장면 그림
+  if(scene){const ih=Math.round(IN*scene.height/scene.width);x.save();x.beginPath();x.roundRect(X,y,IN,ih,12);x.clip();x.drawImage(scene,X,y,IN,ih);x.restore();y+=ih+16;
+    if(sceneCap){x.textAlign='center';x.font=`400 26px ${SANS}`;x.fillStyle=SUB;x.fillText(sceneCap,W/2,y);x.textAlign='left';y+=36}y+=32}
   // 포인트
   (sm.points||[]).forEach((p,i)=>{
     x.fillStyle=NAVY;x.beginPath();x.roundRect(X,y+6,56,44,8);x.fill();
